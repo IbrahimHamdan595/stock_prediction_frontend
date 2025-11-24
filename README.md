@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StockPredict Frontend
 
-## Getting Started
+A modern, production-ready Next.js 15 + TypeScript + Tailwind CSS frontend for an AI-powered algorithmic trading platform, styled like Binance.
 
-First, run the development server:
+## 🚀 Features
 
+### Public Pages
+- **Landing Page**: Modern hero section with features, stats, and CTAs
+- **Markets Overview**: Real-time market data with search and filtering
+- **News & Sentiment**: AI-powered sentiment analysis using FinBERT
+- **Strategy Performance**: View and compare trading strategies
+- **About & FAQ**: Company information and frequently asked questions
+
+### Authentication
+- **Login/Signup**: Full authentication flow
+- **Password Reset**: Forgot password functionality
+- **2FA**: Mock two-factor authentication UI
+
+### User Dashboard
+- **Portfolio**: Real-time portfolio value, P&L, and positions
+- **Trades**: Complete trade history with filtering (open/closed)
+- **Signals**: AI-generated BUY/SELL signals with confidence scores
+- **Charting**: Integrated TradingView widgets
+- **News**: Market news with sentiment analysis
+- **Risk Management**: Configure stop-loss, take-profit, position sizing
+
+### Admin Panel
+- **User Management**: View and manage all users
+- **API Keys**: Create and manage API keys
+- **Data Refresh**: Trigger historical data updates
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **API Client**: Axios with interceptors
+- **Charts**: Recharts + TradingView
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+
+### Installation
+
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Set up environment variables:
+```bash
+cp .env.example .env.local
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Edit `.env.local`:
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+NEXT_PUBLIC_WS_URL=ws://localhost:8000/ws
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-## Learn More
+4. Open [http://localhost:3000](http://localhost:3000)
 
-To learn more about Next.js, take a look at the following resources:
+## 🎨 Theme
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Binance-inspired dark theme with yellow accents:
+- Background: `#0b0e11`
+- Primary: `#fcd535` (Yellow)
+- Success: `#0ecb81` (Green)
+- Destructive: `#f6465d` (Red)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🔌 API Integration
 
-## Deploy on Vercel
+All API calls are centralized in `lib/api.ts`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```typescript
+import { marketApi, tradesApi, signalsApi } from '@/lib/api'
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+const markets = await marketApi.getMarkets()
+const trades = await tradesApi.getTrades({ status: 'OPEN' })
+const signals = await signalsApi.getSignals({ limit: 20 })
+```
+
+## 🔐 Authentication
+
+```typescript
+import { useAuth } from '@/contexts/AuthContext'
+
+const { user, isAuthenticated, login, logout } = useAuth()
+```
+
+## 🧪 Building for Production
+
+```bash
+npm run build
+npm start
+```
+
+## 📝 Scripts
+
+- `npm run dev` - Development server
+- `npm run build` - Production build
+- `npm start` - Production server
+- `npm run lint` - Run ESLint
+
+---
+
+Built with ❤️ using Next.js 15, TypeScript, and Tailwind CSS
